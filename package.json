@@ -1,0 +1,52 @@
+{
+  "name": "izitoast",
+  "version": "1.6.0",
+  "description": "Elegant, responsive, flexible and lightweight notification plugin with no dependencies.",
+  "homepage": "https://marcelodolza.github.io/iziToast/",
+  "readmeFilename": "README.md",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Marcelo Dolza",
+    "email": "marcelodolza@gmail.com",
+    "homepage": "https://www.marcelodolza.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcelodolza/iziToast.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marcelodolza/iziToast/issues"
+  },
+  "main": "dist/js/iziToast.js",
+  "typings": "types/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "types"
+  ],
+  "scripts": {
+    "build": "npm run build:js && npm run build:css",
+    "build:js": "cp src/js/iziToast.js dist/js/iziToast.js && terser src/js/iziToast.js -c -m -o dist/js/iziToast.min.js && cp dist/js/iziToast.min.js docs/js/vendor/iziToast.min.js",
+    "build:css": "stylus src/css/style.styl -o dist/css/iziToast.css && cleancss -o dist/css/iziToast.min.css dist/css/iziToast.css && cp dist/css/iziToast.min.css docs/css/iziToast.min.css",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "izitoast",
+    "toaster",
+    "toast",
+    "message",
+    "notification",
+    "alert",
+    "info,",
+    "success",
+    "warning",
+    "confirm",
+    "question",
+    "vanillajs"
+  ],
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "stylus": "^0.64.0",
+    "terser": "^5.31.0"
+  }
+}
